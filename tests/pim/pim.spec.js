@@ -40,6 +40,6 @@ test.describe('PIM - Employee Management', () => {
     await pimPage.deleteFirstMatchingRow(firstName);
 
     await pimPage.searchByEmployeeName(firstName);
-    await expect(page.locator('.oxd-table-container')).toContainText('No Records Found');
+    await expect(page.getByText('No Records Found').first()).toBeVisible();
   });
 });
