@@ -2,6 +2,7 @@ const { test, expect } = require('@playwright/test');
 const { LoginPage } = require('../../pages/LoginPage');
 const { DashboardPage } = require('../../pages/DashboardPage');
 const env = require('../../config/env');
+const loginCredentials = require('../../test-data/loginCredentials.json');
 
 test.describe('Authentication - Login', () => {
   let loginPage;
@@ -17,9 +18,10 @@ test.describe('Authentication - Login', () => {
   });
 
   test('should show error message with invalid credentials @regression', async () => {
-    await loginPage.login('invalidUser', 'invalidPass123');
-    const errorText = await loginPage.getErrorMessage();
-    expect(errorText).toContain('Invalid credentials');
+  const { username, password } = loginCredentials.invalidUser;
+  await loginPage.login(username, password);
+  const errorText = await loginPage.getErrorMessage();
+  expect(errorText).toContain('Invalid credentials');
   });
 
   test('should show required messages when fields are empty @regression', async () => {
