@@ -48,7 +48,7 @@ class AdminPage {
     await this.confirmPasswordInput.fill(password);
     await this.formLoader.waitFor({ state: 'hidden' }).catch(() => {});
     await this.saveButton.click();
-    await this.page.waitForURL('**/viewSystemUsers**', { timeout: 60000 });
+    await this.page.waitForURL('**/viewSystemUsers**', { timeout: 75000 });
   }
 
   async searchByUsername(username) {

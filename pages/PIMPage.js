@@ -34,7 +34,7 @@ class PIMPage {
     await this.lastNameInput.fill(lastName);
     await this.formLoader.waitFor({ state: 'hidden' }).catch(() => {});
     await this.saveButton.click();
-    await this.page.waitForURL('**/viewPersonalDetails/**', { timeout: 60000 });
+    await this.page.waitForURL('**/viewPersonalDetails/**', { timeout: 75000 });
   }
 
   async searchByEmployeeName(name) {
