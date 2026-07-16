@@ -6,4 +6,9 @@ function generateEmployeeName() {
   };
 }
 
-module.exports = { generateEmployeeName };
+function generateUsername() {
+  const timestamp = Date.now();
+  return `AutoUser_${timestamp}`;
+}
+
+module.exports = { generateEmployeeName, generateUsername };
