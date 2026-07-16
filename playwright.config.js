@@ -11,10 +11,10 @@ module.exports = defineConfig({
     timeout: 8000,
   },
 
-  fullyParallel: false,
+  fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 2 : 1,
-  workers: 1,
+  workers: 2,
 
   reporter: [
     ['html', { outputFolder: 'reports/html-report', open: 'never' }],
