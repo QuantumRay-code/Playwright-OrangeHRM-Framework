@@ -71,7 +71,7 @@ project-root/
 
 ### 1. Clone the repository
 ```bash
-git clone <your-repo-url>
+git clone https://github.com/QuantumRay-code/Playwright-OrangeHRM-Framework.git
 cd <project-folder>
 ```
 
