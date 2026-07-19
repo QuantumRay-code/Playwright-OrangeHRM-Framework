@@ -1,7 +1,5 @@
 # OrangeHRM Test Automation Framework
 
-# Enterprise HR Management Test Automation Framework
-
 Playwright + JavaScript automation framework for OrangeHRM Community Edition, built with the Page Object Model. Covers Authentication, Dashboard, PIM (employee records), and Admin (user management) with 40+ automated tests running across Chromium, Firefox, and WebKit, integrated into a GitHub Actions CI pipeline.
 
 **Highlights:**
