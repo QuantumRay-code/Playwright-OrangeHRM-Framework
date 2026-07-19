@@ -1,6 +1,7 @@
 const { test, expect } = require('@playwright/test');
 const { DashboardPage } = require('../../pages/DashboardPage');
 const { loginAsAdmin } = require('../../helpers/authHelper');
+const dashboardMenuItems = require('../../test-data/dashboardMenuItems.json');
 
 test.describe('Dashboard', () => {
   let dashboardPage;
@@ -34,12 +35,10 @@ test.describe('Dashboard', () => {
   });
 
   test('should display navigation menu items @regression', async () => {
-    const menuItems = ['Admin', 'PIM', 'Leave', 'Time', 'Recruitment', 'My Info', 'Performance', 'Dashboard', 'Directory', 'Maintenance', 'Claim', 'Buzz'];
-
-    for (const item of menuItems) {
-      await expect(dashboardPage.getMenuItem(item)).toBeVisible();
-    }
-  });
+  for (const item of dashboardMenuItems.menuItems) {
+    await expect(dashboardPage.getMenuItem(item)).toBeVisible();
+  }
+});
 
   test('should navigate to PIM module when clicked @regression', async ({ page }) => {
     await dashboardPage.clickMenuItem('PIM');

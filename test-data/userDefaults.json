@@ -1,0 +1,7 @@
+{
+  "newUser": {
+    "role": "ESS",
+    "status": "Enabled",
+    "password": "TestPass@123"
+  }
+}

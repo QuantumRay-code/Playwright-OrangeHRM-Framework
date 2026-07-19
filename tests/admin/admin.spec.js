@@ -3,6 +3,7 @@ const { AdminPage } = require('../../pages/AdminPage');
 const { PIMPage } = require('../../pages/PIMPage');
 const { loginAsAdmin } = require('../../helpers/authHelper');
 const { generateEmployeeName, generateUsername } = require('../../utils/dataGenerator');
+const userDefaults = require('../../test-data/userDefaults.json');
 
 test.describe('Admin - User Management', () => {
   let adminPage;
@@ -24,11 +25,11 @@ test.describe('Admin - User Management', () => {
 
     await adminPage.goto();
     await adminPage.addUser({
-      role: 'ESS',
-      employeeName: employeeFullName,
-      status: 'Enabled',
-      username: username,
-      password: 'TestPass@123',
+    role: userDefaults.newUser.role,
+    employeeName: employeeFullName,
+    status: userDefaults.newUser.status,
+    username: username,
+    password: userDefaults.newUser.password,
     });
 
     await expect(page).toHaveURL(/viewSystemUsers/);
@@ -53,11 +54,11 @@ test.describe('Admin - User Management', () => {
 
     await adminPage.goto();
     await adminPage.addUser({
-      role: 'ESS',
-      employeeName: employeeFullName,
-      status: 'Enabled',
-      username: username,
-      password: 'TestPass@123',
+    role: userDefaults.newUser.role,
+    employeeName: employeeFullName,
+    status: userDefaults.newUser.status,
+    username: username,
+    password: userDefaults.newUser.password,
     });
 
     await adminPage.goto();
