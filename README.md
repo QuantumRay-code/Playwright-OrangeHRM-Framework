@@ -2,6 +2,7 @@
 
 Playwright + JavaScript automation framework for OrangeHRM Community Edition, built with the Page Object Model. Covers Authentication, Dashboard, PIM (employee records), and Admin (user management) with 40+ automated tests running across Chromium, Firefox, and WebKit, integrated into a GitHub Actions CI pipeline.
 
+
 **Highlights:**
 - Reusable Page Object layer with zero duplicated selectors across 4 modules
 - Dynamic test data generation to avoid record collisions on a live, shared public server
